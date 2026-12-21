@@ -1,629 +1,1193 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pusat Bantuan & Customer Support (Demo)</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - GarudaFood [DEMO / MOCKUP]</title>
 
-  <!-- Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    <!-- Google Fonts: Poppins & Open Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --primary-color: #2563eb;
-      /* Royal Blue */
-      --primary-hover: #1d4ed8;
-      --secondary-color: #0f172a;
-      /* Dark Slate */
-      --accent-color: #38bdf8;
-      /* Sky Blue */
-      --bg-light: #f8fafc;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
-    }
+    <style>
+        /* =========================================================
+           1. RESET & BASE STYLES
+        ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        :root {
+            --gf-blue: #00468c;
+            --gf-dark-blue: #032d58;
+            --gf-royal: #1c4e91;
+            --gf-gold: #cda81d;
+            --gf-gold-hover: #b89415;
+            --gf-text: #333333;
+            --gf-muted: #555555;
+            --gf-border: #d8d8d8;
+            --demo-red: #dc2626;
+        }
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-light);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', 'Open Sans', sans-serif;
+            color: var(--gf-text);
+            background-color: #ffffff;
+            line-height: 1.5;
+        }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-    /* ================= WATERMARK BADGE ================= */
-    .demo-watermark-badge {
-      position: fixed;
-      bottom: 80px;
-      left: 20px;
-      background: rgba(15, 23, 42, 0.9);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      z-index: 9999;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      backdrop-filter: blur(4px);
-    }
+        ul {
+            list-style: none;
+        }
 
-    .demo-watermark-badge::before {
-      content: "";
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background-color: #22c55e;
-      /* Green Dot Indicator */
-      border-radius: 50%;
-    }
+        img {
+            max-width: 100%;
+            display: block;
+        }
 
-    /* ================= HEADER & NAV ================= */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: #ffffff;
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
+        /* =========================================================
+           2. DEMO / MOCKUP INDICATORS
+        ========================================================= */
+        .demo-banner {
+            position: sticky;
+            top: 0;
+            z-index: 10000;
+            background: var(--demo-red);
+            color: #ffffff;
+            text-align: center;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.25px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+        .demo-banner-tag {
+            background: #fef08a;
+            color: #854d0e;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--primary-color);
-    }
+        /* Bottom-left badge keeps bottom-right corner free for chat widgets */
+        .demo-floating-badge {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 9998;
+            background: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-    .nav-menu {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      list-style: none;
-    }
+        .demo-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #facc15;
+            display: inline-block;
+        }
 
-    .nav-menu a {
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.2s;
-    }
+        /* =========================================================
+           3. HEADER & NAVIGATION
+        ========================================================= */
+        header {
+            position: sticky;
+            top: 30px; /* sits below sticky demo banner */
+            z-index: 999;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            width: 100%;
+        }
 
-    .nav-menu a:hover {
-      color: var(--primary-color);
-    }
+        .header-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
 
-    .btn-contact {
-      color: #ffffff !important;
-      background-color: var(--primary-color);
-      padding: 10px 20px;
-      border-radius: 8px;
-      transition: background-color 0.2s;
-    }
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    .btn-contact:hover {
-      background-color: var(--primary-hover);
-    }
+        .logo img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
 
-    /* ================= HERO SEARCH ================= */
-    .hero-section {
-      background: linear-gradient(135deg, var(--secondary-color) 0%, #1e293b 100%);
-      color: #ffffff;
-      padding: 80px 20px;
-      text-align: center;
-    }
+        .logo-fallback {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 800;
+            font-style: italic;
+            color: var(--gf-blue);
+            letter-spacing: -0.5px;
+        }
 
-    .hero-container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
 
-    .hero-title {
-      font-size: 32px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
+        .nav-menu > li {
+            position: relative;
+            font-size: 12px;
+            font-weight: 700;
+            color: #333333;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            padding: 26px 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
 
-    .hero-subtitle {
-      font-size: 16px;
-      color: #94a3b8;
-      margin-bottom: 32px;
-    }
+        .nav-menu > li:hover {
+            color: var(--gf-blue);
+        }
 
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+        /* Dropdown Submenu */
+        .nav-menu > li.dropdown ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 215px;
+            background: #ffffff;
+            border-top: 3px solid var(--gf-gold);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            border-radius: 0 0 6px 6px;
+            overflow: hidden;
+            z-index: 1000;
+        }
 
-    .search-box input {
-      width: 100%;
-      padding: 18px 20px 18px 56px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      font-size: 16px;
-      font-family: inherit;
-      outline: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
+        .nav-menu > li.dropdown:hover ul,
+        .nav-menu > li.dropdown.open ul {
+            display: block;
+        }
 
-    .search-box svg {
-      position: absolute;
-      left: 20px;
-      color: #94a3b8;
-    }
+        .nav-menu > li.dropdown ul li a {
+            display: block;
+            padding: 11px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #333333;
+            text-transform: none;
+            letter-spacing: 0;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
 
-    /* ================= CHANNEL CARDS ================= */
-    .channels-section {
-      max-width: 1100px;
-      margin: -40px auto 60px auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 10;
-    }
+        .nav-menu > li.dropdown ul li a:hover {
+            background: var(--gf-blue);
+            color: #ffffff;
+        }
 
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
+        /* Search Icon */
+        .nav-search {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 6px;
+            color: var(--gf-gold);
+        }
 
-    .channel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
+        /* Language Switcher */
+        .nav-lang {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
 
-    .channel-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
+        .nav-lang a {
+            color: #b8b8b8;
+            padding-bottom: 2px;
+        }
 
-    .channel-icon {
-      width: 48px;
-      height: 48px;
-      background: #eff6ff;
-      color: var(--primary-color);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px auto;
-    }
+        .nav-lang a.active {
+            color: #333333;
+            border-bottom: 2px solid var(--gf-gold);
+        }
 
-    .channel-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+        /* Mobile Hamburger */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            color: var(--gf-blue);
+        }
 
-    .channel-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+        /* =========================================================
+           4. HERO BLUE PATTERN BANNER
+        ========================================================= */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 128px;
+            background-color: #214e94;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 28%),
+                radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 30%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(3, 45, 88, 0.22) 0px,
+                    rgba(3, 45, 88, 0.22) 12px,
+                    transparent 12px,
+                    transparent 24px
+                ),
+                linear-gradient(135deg, #2758a3 0%, #194280 55%, #123368 100%);
+            overflow: hidden;
+        }
 
-    .channel-link {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-color);
-    }
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("https://garudafood.com/fe/images/content/background.jpg") center/cover no-repeat;
+            opacity: 0.28;
+            mix-blend-mode: luminosity;
+        }
 
-    /* ================= FAQ ACCORDION ================= */
-    .faq-section {
-      max-width: 900px;
-      margin: 0 auto 80px auto;
-      padding: 0 20px;
-    }
+        /* =========================================================
+           5. MAIN CONTENT SECTION & OVERLAPPING CARD
+        ========================================================= */
+        .contact-section {
+            position: relative;
+            width: 100%;
+            padding: 0 20px 70px;
+            margin-top: -68px; /* overlaps upward over blue banner */
+            z-index: 10;
+            overflow: hidden;
+        }
 
-    .section-title {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 32px;
-    }
+        /* Floating Decorative Side Images */
+        .floating-left {
+            position: absolute;
+            left: -10px;
+            top: 230px;
+            width: 175px;
+            max-width: 14vw;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
 
-    .category-chips {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
+        .floating-right {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            width: 215px;
+            max-width: 16vw;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+        }
 
-    .chip-btn {
-      padding: 8px 18px;
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+        .wrappers-box {
+            position: relative;
+            z-index: 5;
+            max-width: 1120px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 15px 15px 8px 8px;
+            padding: 64px 72px 58px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
 
-    .chip-btn.active,
-    .chip-btn:hover {
-      background: var(--primary-color);
-      color: #ffffff;
-      border-color: var(--primary-color);
-    }
+        /* Top 3-Column Row */
+        .contact-top-row {
+            display: grid;
+            grid-template-columns: 1fr 1.45fr 1.45fr;
+            gap: 28px;
+            align-items: start;
+            margin-bottom: 34px;
+        }
 
-    .accordion-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+        .col-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gf-blue);
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
 
-    .accordion-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      overflow: hidden;
-    }
+        .col-subheading {
+            font-size: 13px;
+            font-weight: 400;
+            color: #444444;
+            margin-bottom: 12px;
+        }
 
-    .accordion-item summary {
-      padding: 18px 24px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        /* Column 1: Kantor Pusat */
+        .hq-address {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.65;
+        }
 
-    .accordion-item summary::-webkit-details-marker {
-      display: none;
-    }
+        .hq-address strong {
+            display: block;
+            font-weight: 700;
+            color: #222222;
+            margin-bottom: 2px;
+        }
 
-    .accordion-body {
-      padding: 0 24px 20px 24px;
-      color: var(--text-muted);
-      font-size: 14px;
-      border-top: 1px solid #f1f5f9;
-      margin-top: 10px;
-      padding-top: 16px;
-    }
+        .hq-phone {
+            margin-top: 14px;
+        }
 
-    /* ================= FOOTER ================= */
-    footer {
-      background-color: var(--secondary-color);
-      color: #ffffff;
-      padding: 60px 20px 30px 20px;
-      text-align: center;
-    }
+        /* Columns 2 & 3: Action Cards */
+        .action-card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gf-blue);
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
 
-    .footer-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
+        .action-card {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            border-radius: 4px;
+            overflow: hidden;
+            background: linear-gradient(120deg, #e2e8f0 0%, #cbd5e1 100%);
+        }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 24px;
-      font-size: 13px;
-      color: #94a3b8;
-    }
+        .action-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
 
-    .footer-links a:hover {
-      color: #ffffff;
-    }
+        .action-card-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 60%);
+        }
 
-    .copyright {
-      font-size: 12px;
-      color: #64748b;
-    }
+        .select-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 6px;
+        }
 
-    /* Responsive */
-    @media (max-width: 768px) {
-      .nav-menu {
-        display: none;
-      }
+        .select-group select {
+            width: 72%;
+            max-width: 210px;
+            padding: 9px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #333333;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 2px;
+            cursor: pointer;
+            outline: none;
+        }
 
-      .hero-title {
-        font-size: 24px;
-      }
+        .btn-gold {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--gf-gold);
+            color: var(--gf-blue);
+            border: none;
+            border-radius: 999px;
+            padding: 9px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+            transition: all 0.2s ease;
+        }
 
-      .channels-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        .btn-gold:hover {
+            background-color: var(--gf-blue);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Bottom 2-Column Row: Photo & Map */
+        .contact-bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 2.95fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .office-photo {
+            width: 100%;
+            height: 285px;
+            border-radius: 4px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e5f74 0%, #0f3a4e 100%);
+            position: relative;
+        }
+
+        .office-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .office-photo-fallback {
+            display: none;
+            height: 100%;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 285px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            background: #f3f4f6;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* =========================================================
+           6. FOOTER
+        ========================================================= */
+        footer {
+            position: relative;
+            background-color: #ffffff;
+            padding-top: 48px;
+            overflow: hidden;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* Subtle left batik-like circle accent */
+        .footer-accent-left {
+            position: absolute;
+            left: -70px;
+            top: -10px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                circle,
+                rgba(0, 70, 140, 0.04) 0px,
+                rgba(0, 70, 140, 0.04) 2px,
+                transparent 2px,
+                transparent 10px
+            );
+            pointer-events: none;
+        }
+
+        .footer-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 32px 36px;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1.1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .footer-logo img {
+            max-width: 115px;
+            height: auto;
+        }
+
+        .footer-logo-fallback {
+            display: none;
+            font-size: 13px;
+            font-weight: 800;
+            color: #dc2626;
+            line-height: 1.25;
+            border: 2px solid #dc2626;
+            padding: 10px 12px;
+            border-radius: 8px;
+            max-width: 130px;
+            text-align: center;
+        }
+
+        .footer-center {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            justify-content: space-between;
+        }
+
+        .footer-block h5 {
+            font-size: 11px;
+            font-weight: 700;
+            color: #333333;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .call-center-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gf-blue);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: var(--gf-blue);
+            background: #eff6ff;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gf-blue);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .footer-tagline {
+            text-align: right;
+        }
+
+        .footer-tagline h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gf-gold);
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        /* Bottom Wave Copyright Bar */
+        .footer-wave-bar {
+            position: relative;
+            background: var(--gf-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 18px 20px 16px;
+            font-size: 11px;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-wave-bar::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: radial-gradient(50% 100% at 50% 100%, var(--gf-blue) 98%, transparent 100%);
+        }
+
+        .disclaimer-text {
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fef08a;
+        }
+
+        /* =========================================================
+           7. CUSTOM MODAL (REPLACES alert())
+        ========================================================= */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 28px 26px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            border-top: 5px solid var(--gf-gold);
+        }
+
+        .modal-box h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gf-blue);
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        /* =========================================================
+           8. RESPONSIVE BREAKPOINTS
+        ========================================================= */
+        @media (max-width: 1220px) {
+            .nav-menu {
+                gap: 12px;
+            }
+            .nav-menu > li {
+                font-size: 11px;
+            }
+            .floating-left, .floating-right {
+                width: 120px;
+                opacity: 0.7;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .header-inner {
+                height: 66px;
+                padding: 0 20px;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                background: #f8fafc;
+                padding: 12px 24px 24px;
+                gap: 0;
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+                max-height: 75vh;
+                overflow-y: auto;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .nav-menu > li {
+                padding: 13px 0;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            .nav-menu > li.dropdown ul {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                margin-top: 8px;
+                border-top: 2px solid var(--gf-gold);
+            }
+            .nav-search {
+                display: none;
+            }
+            .wrappers-box {
+                padding: 40px 32px;
+            }
+            .contact-top-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-top-row .col-hq {
+                grid-column: 1 / -1;
+            }
+            .contact-bottom-row {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+            .footer-center {
+                justify-content: center;
+            }
+            .footer-tagline {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                top: 44px;
+            }
+            .hero-banner {
+                height: 92px;
+            }
+            .contact-section {
+                margin-top: -42px;
+                padding: 0 12px 48px;
+            }
+            .wrappers-box {
+                padding: 28px 20px;
+            }
+            .contact-top-row {
+                grid-template-columns: 1fr;
+            }
+            .floating-left, .floating-right {
+                display: none;
+            }
+            .select-group select {
+                width: 100%;
+            }
+            .demo-floating-badge {
+                bottom: 10px;
+                left: 10px;
+                font-size: 10px;
+                padding: 5px 10px;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-  <!-- Demo Badge -->
-  <!-- <div class="demo-watermark-badge">
-    CONTACT CENTER MOCKUP DEMO
-  </div> -->
-
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        Contact Care
-      </a>
-
-      <ul class="nav-menu">
-        <li><a href="#">Panduan</a></li>
-        <li><a href="#">Status Layanan</a></li>
-        <li><a href="#">Tiket Saya</a></li>
-        <li><a href="#" class="btn-contact">Hubungi Kami</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="hero-container">
-      <h1 class="hero-title">Halo, Ada Yang Bisa Kami Bantu?</h1>
-      <p class="hero-subtitle">Cari jawaban cepat atau hubungi tim customer service kami 24/7</p>
-
-      <div class="search-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Ketik kata kunci, nomor tiket, atau topik kendala...">
-      </div>
-    </div>
-  </section>
-
-  <!-- Support Channel Cards -->
-  <section class="channels-section">
-    <div class="channels-grid">
-      <!-- Live Chat -->
-      <div class="channel-card">
-        <div class="channel-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a9.96 9.96 0 0 1-4.583-1.11L2 22l1.11-5.417A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2z">
-            </path>
-          </svg>
-        </div>
-        <h3>Live Chat Agent</h3>
-        <p>Respon instan dari agen dalam waktu kurang dari 2 menit.</p>
-        <a href="#" class="channel-link">Mulai Chat &rarr;</a>
-      </div>
-
-      <!-- Call Center -->
-      <div class="channel-card">
-        <div class="channel-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path
-              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-            </path>
-          </svg>
-        </div>
-        <h3>Telepon 24/7</h3>
-        <p>Bicara langsung dengan tim support kami melalui hotline gratis.</p>
-        <a href="tel:1500000" class="channel-link">1500-000</a>
-      </div>
-
-      <!-- Email Ticket -->
-      <div class="channel-card">
-        <div class="channel-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
-          </svg>
-        </div>
-        <h3>Kirim Tiket / Email</h3>
-        <p>Ajukan pertanyaan teknis atau keluhan secara terperinci.</p>
-        <a href="mailto:support@auracare.demo" class="channel-link">Buat Tiket Baru &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="faq-section">
-    <h2 class="section-title">Pertanyaan Sering Diajukan (FAQ)</h2>
-
-    <div class="category-chips">
-      <button class="chip-btn active" onclick="filterCategory('all', this)">Semua Topik</button>
-      <button class="chip-btn" onclick="filterCategory('akun', this)">Akun & Keamanan</button>
-      <button class="chip-btn" onclick="filterCategory('transaksi', this)">Pembayaran</button>
-      <button class="chip-btn" onclick="filterCategory('teknis', this)">Kendala Teknis</button>
+    <!-- Sticky Demo / Mockup Banner -->
+    <div class="demo-banner">
+        <span class="demo-banner-tag">DEMO / MOCKUP</span>
+        <span>Halaman ini hanya simulasi untuk keperluan demo &amp; pengembangan (bukan situs resmi).</span>
     </div>
 
-    <div class="accordion-list">
-      <details class="accordion-item" data-category="akun">
-        <summary>
-          <span>Bagaimana cara mengubah kata sandi akun saya?</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </summary>
-        <div class="accordion-body">
-          Anda dapat masuk ke Pengaturan Akun > Keamanan > Ubah Kata Sandi. Ikuti instruksi verifikasi yang dikirimkan
-          ke email terdaftar Anda.
-        </div>
-      </details>
-
-      <details class="accordion-item" data-category="transaksi">
-        <summary>
-          <span>Berapa lama proses pengembalian dana (refund)?</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </summary>
-        <div class="accordion-body">
-          Proses pemrosesan pengembalian dana memerlukan waktu 1-3 hari kerja tergantung pada metode pembayaran yang
-          Anda gunakan.
-        </div>
-      </details>
-
-      <details class="accordion-item" data-category="teknis">
-        <summary>
-          <span>Bagaimana jika aplikasi mengalami error atau kendala koneksi?</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </summary>
-        <div class="accordion-body">
-          Pastikan koneksi internet Anda stabil, coba bersihkan cache aplikasi, atau lakukan update ke versi aplikasi
-          terbaru di App Store / Play Store.
-        </div>
-      </details>
+    <!-- Subtle Bottom-Left Badge (Bottom-Right reserved for chat widget) -->
+    <div class="demo-floating-badge">
+        <span class="demo-dot"></span>
+        MOCKUP / DEMO MODE
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <div class="footer-links">
-        <a href="#">Kebijakan Privasi</a>
-        <a href="#">Syarat & Ketentuan</a>
-        <a href="#">Status Sistem</a>
-        <a href="#">SLA Layanan</a>
-      </div>
-      <p class="copyright">&copy; 2026 AuraCare Contact Center Solutions. Mockup & Demo Environment.</p>
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <a href="javascript:void(0)">
+                    <img src="assets/cover_w207_h50_garudafood logo.png"
+                         alt="GarudaFood Logo"
+                         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+                    <span id="logoFallback" class="logo-fallback">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        Garudafood
+                    </span>
+                </a>
+            </div>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="dropdown">
+                    TENTANG GARUDAFOOD
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Filosofi')">Filosofi</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Sejarah Garudafood')">Sejarah Garudafood</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Produk')">Produk</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Distribusi')">Distribusi</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Penghargaan')">Penghargaan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Struktur Perusahaan')">Struktur Perusahaan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Menu Struktur Organisasi')">Struktur Organisasi</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    TATA KELOLA PERUSAHAAN
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Struktur Tata Kelola')">Struktur Tata Kelola</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Manajemen Risiko')">Manajemen Risiko</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    HUBUNGAN INVESTOR
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Informasi Pemegang Saham')">Informasi Pemegang Saham</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Laporan Keuangan')">Laporan Keuangan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Laporan Tahunan')">Laporan Tahunan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('RUPS')">RUPS</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    KEBERLANJUTAN
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Sekilas Keberlanjutan')">Sekilas Keberlanjutan</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Kegiatan CSR')">Kegiatan CSR</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Kebijakan K3L')">Kebijakan K3L</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    BERITA DAN KEGIATAN
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Informasi Berita dan Kegiatan')">Informasi Berita dan Kegiatan</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    KARIR
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Info Karir')">Info Karir</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    INFO
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Ultahku.com')">Ultahku.com</a></li>
+                        <li><a href="javascript:void(0)" onclick="openDemoModal('Kunjungan Pabrik')">Kunjungan Pabrik</a></li>
+                        <li><a href="javascript:void(0)">Hubungi Kami</a></li>
+                    </ul>
+                </li>
+                <li class="nav-search" onclick="openDemoModal('Fitur Pencarian')" title="Cari">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </li>
+                <li class="nav-lang">
+                    <a href="javascript:void(0)" class="active">IND</a>
+                    <span>-</span>
+                    <a href="javascript:void(0)" onclick="openDemoModal('Ganti Bahasa (ENG)')">ENG</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Blue Patterned Hero Banner -->
+    <section class="hero-banner" aria-hidden="true"></section>
+
+    <!-- Main Overlapping White Card Section -->
+    <section class="contact-section">
+        <!-- Decorative Side Images -->
+        <img src="https://garudafood.com/fe/images/content/chocolate.png"
+             alt=""
+             class="floating-left"
+             onerror="this.style.display='none';">
+        <img src="https://garudafood.com/fe/images/content/gandum.png"
+             alt=""
+             class="floating-right"
+             onerror="this.style.display='none';">
+
+        <div class="wrappers-box">
+            <!-- Top Row: 3 Columns -->
+            <div class="contact-top-row">
+                <!-- Column 1: Kantor Pusat -->
+                <div class="col-hq">
+                    <h2 class="col-heading">Kantor Pusat</h2>
+                    <div class="hq-address">
+                        <strong>Wisma Garudafood</strong>
+                        Jl. Bintaro Raya No. 10A,<br>
+                        RT.03/RW.10<br>
+                        Kebayoran Lama Utara,<br>
+                        Kebayoran Lama<br>
+                        Jakarta Selatan, 12240
+
+                        <div class="hq-phone">
+                            P: +62 21 729 0110<br>
+                            F: +62 21 729 0112
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Layanan Konsumen -->
+                <div>
+                    <h3 class="action-card-title">Layanan Konsumen</h3>
+                    <p class="col-subheading">Silahkan klik tombol Formulir di bawah</p>
+                    <div class="action-card">
+                        <img src="https://garudafood.com/cfind/source/thumb/images/hubungi-kami/cover_w460_h215_hubungi kami_1.jpg"
+                             alt="Layanan Konsumen"
+                             onerror="this.style.display='none';">
+                        <div class="action-card-overlay">
+                            <div></div>
+                            <button class="btn-gold" onclick="openDemoModal('Formulir Layanan Konsumen')">FORMULIR</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Hubungan Bisnis -->
+                <div>
+                    <h3 class="action-card-title">Hubungan Bisnis</h3>
+                    <p class="col-subheading">Silahkan pilih dan klik tombol di bawah</p>
+                    <div class="action-card">
+                        <img src="https://garudafood.com/cfind/source/thumb/images/hubungi-kami/cover_w460_h220_relasi bisnis_3.jpg"
+                             alt="Hubungan Bisnis"
+                             onerror="this.style.display='none';">
+                        <div class="action-card-overlay">
+                            <div class="select-group">
+                                <label for="businessSelect">Pilih</label>
+                                <select id="businessSelect">
+                                    <option value="">-</option>
+                                    <option value="Distribusi">Distribusi</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Supplier">Supplier</option>
+                                </select>
+                            </div>
+                            <button class="btn-gold" onclick="handleBusinessForm()">FORMULIR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Office Photo + Google Map -->
+            <div class="contact-bottom-row">
+                <div class="office-photo">
+                    <img src="assets/cover_w358_h423_kantor pusat.jpg"
+                         alt="Wisma Garudafood Head Office"
+                         onerror="this.style.display='none'; document.getElementById('officeFallback').style.display='flex';">
+                    <div id="officeFallback" class="office-photo-fallback">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:10px;opacity:0.85;">
+                            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                            <line x1="9" y1="22" x2="9" y2="2"></line>
+                            <line x1="15" y1="22" x2="15" y2="2"></line>
+                            <line x1="4" y1="7" x2="20" y2="7"></line>
+                            <line x1="4" y1="12" x2="20" y2="12"></line>
+                            <line x1="4" y1="17" x2="20" y2="17"></line>
+                        </svg>
+                        Wisma Garudafood<br>Head Office
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d253829.35155234663!2d106.774665!3d-6.252713!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x10d7df0e3a949051!2sGaruda+Food+Head+Office!5e0!3m2!1sen!2sid!4v1550461972043"
+                        loading="lazy"
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="GarudaFood Head Office Map">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-accent-left" aria-hidden="true"></div>
+        <div class="footer-inner">
+            <!-- Left: Bangga Buatan Indonesia -->
+            <div class="footer-logo">
+                <a href="javascript:void(0)" onclick="openDemoModal('Bangga Buatan Indonesia')">
+                    <img src="https://garudafood.com/cfind/source/thumb/images/website-setting/cover_w162_h162_logo-footer.png"
+                         alt="Bangga Buatan Indonesia"
+                         onerror="this.style.display='none'; document.getElementById('footerLogoFallback').style.display='block';">
+                    <div id="footerLogoFallback" class="footer-logo-fallback">
+                        BANGGA<br>BUATAN<br>INDONESIA
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center: Call Center & Social Media -->
+            <div class="footer-center">
+                <div class="footer-block">
+                    <h5>CALL CENTER</h5>
+                    <div class="call-center-row">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>+62 811-1200-5000<br><small style="font-weight:600;color:#475569;">WhatsApp (Chat Only)</small></span>
+                    </div>
+                </div>
+
+                <div class="footer-block">
+                    <h5>FOLLOW US</h5>
+                    <div class="social-links">
+                        <!-- Instagram -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('Instagram')" aria-label="Instagram">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <!-- TikTok -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('TikTok')" aria-label="TikTok">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                        <!-- Facebook -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('Facebook')" aria-label="Facebook">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <!-- Twitter -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('Twitter')" aria-label="Twitter">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('YouTube')" aria-label="YouTube">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"></polygon></svg>
+                        </a>
+                        <!-- LinkedIn -->
+                        <a href="javascript:void(0)" onclick="openDemoModal('LinkedIn')" aria-label="LinkedIn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Tagline -->
+            <div class="footer-tagline">
+                <h3>LEADING IN INNOVATION</h3>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright Wave Bar -->
+        <div class="footer-wave-bar">
+            © 2023 GARUDAFOOD PUTRA PUTRI JAYA TBK. ALL RIGHTS RESERVED.
+            <div class="disclaimer-text">
+                [DISCLAIMER: Halaman ini adalah replika/mockup untuk keperluan demo &amp; simulasi.]
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Demo Modal (Replaces alert()) -->
+    <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+        <div class="modal-box">
+            <h4 id="demoModalTitle">Mode Demo / Mockup</h4>
+            <p id="demoModalMessage">Aksi ini tidak aktif karena halaman ini hanya berupa replika mockup untuk keperluan demo.</p>
+            <button class="btn-gold" onclick="closeDemoModal()">Tutup</button>
+        </div>
     </div>
-  </footer>
 
-  <script>
-    // Live Search Filter
-    document.getElementById('searchInput').addEventListener('keyup', function () {
-      const filterText = this.value.toLowerCase();
-      const items = document.querySelectorAll('.accordion-item');
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
 
-      items.forEach(item => {
-        const text = item.textContent.toLowerCase();
-        item.style.display = text.includes(filterText) ? '' : 'none';
-      });
-    });
-
-    // Category Filter Buttons
-    function filterCategory(category, btnElement) {
-      document.querySelectorAll('.chip-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
-
-      document.querySelectorAll('.accordion-item').forEach(item => {
-        if (category === 'all' || item.dataset.category === category) {
-          item.style.display = '';
-        } else {
-          item.style.display = 'none';
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
         }
-      });
-    }
-  </script>
-  <script type='text/javascript'>
-    function initEmbeddedMessaging() {
-      try {
-        embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-        embeddedservice_bootstrap.init(
-          '00DKZ00000YynBl',
-          'KLG_Invoice_Check_Chat',
-          'https://pt1766395233787.my.site.com/ESWKLGInvoiceCheckChat1787902492462',
-          {
-            scrt2URL: 'https://pt1766395233787.my.salesforce-scrt.com'
-          }
-        );
-      } catch (err) {
-        console.error('Error loading Embedded Messaging: ', err);
-      }
-    };
-  </script>
-  <script type='text/javascript'
-    src='https://pt1766395233787.my.site.com/ESWKLGInvoiceCheckChat1787902492462/assets/js/bootstrap.min.js'
-    onload='initEmbeddedMessaging()'></script>
-
-
-  <!-- <script type='text/javascript'>
-    window.addEventListener('onEmbeddedMessagingReady', async () => {
-      try {
-        const cid = new URLSearchParams(window.location.search).get('cid');
-
-        // tanpa cid: biarkan widget berjalan normal, jangan auto-open
-        if (!cid) return;
-
-        // 1. set hidden field dulu
-        embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
-          ContactIdParam: cid
+        // Mobile Dropdown Toggle
+        document.querySelectorAll('.nav-menu > li.dropdown').forEach((item) => {
+            item.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1024 && e.target === item) {
+                    item.classList.toggle('open');
+                }
+            });
         });
 
-        // 2. baru buka chat otomatis
-        embeddedservice_bootstrap.settings.disableInlineAutoLaunch = true;
-      } catch (err) {
-        console.error('Error setting hidden prechat / launching chat: ', err);
-      }
-    });
-  </script> -->
+        // Custom Demo Modal Helpers
+        function openDemoModal(contextName) {
+            const modal = document.getElementById('demoModal');
+            const message = document.getElementById('demoModalMessage');
+            message.textContent = `Anda menekan "${contextName}". Halaman ini hanya berupa mockup/demo untuk simulasi dan pengembangan (bukan situs resmi).`;
+            modal.classList.add('show');
+        }
 
-  <script type='text/javascript'>
-    const cid = new URLSearchParams(window.location.search).get('cid');
+        function handleBusinessForm() {
+            const select = document.getElementById('businessSelect');
+            const value = select.value || 'Hubungan Bisnis';
+            openDemoModal(`Formulir ${value}`);
+        }
 
-    // 1. Ready: set hidden field
-    window.addEventListener('onEmbeddedMessagingReady', () => {
-      if (!cid) return;
-      try {
-        embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
-          ContactIdParam: cid
+        function closeDemoModal() {
+            document.getElementById('demoModal').classList.remove('show');
+        }
+
+        // Close modal when clicking outside the box
+        document.getElementById('demoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'demoModal') {
+                closeDemoModal();
+            }
         });
-        console.log('[MIAW] hidden field set:', cid);
-      } catch (err) {
-        console.error('[MIAW] gagal set hidden field:', err);
-      }
-    });
+    </script>
 
-    // 2. ButtonCreated: baru buka chat
-    window.addEventListener('onEmbeddedMessagingButtonCreated', async () => {
-      if (!cid) return;
-      try {
-        await embeddedservice_bootstrap.utilAPI.launchChat();
-        console.log('[MIAW] launchChat OK');
-      } catch (err) {
-        console.error('[MIAW] launchChat gagal:', err);
-      }
-    });
-  </script>
+    <!-- [TEMPAT EMBED SCRIPT CHAT WIDGET / SALESFORCE MIAW / AGENTFORCE DI SINI] -->
+    <script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
 
-  <!-- lalu snippet bootstrap Anda di bawahnya -->
+			embeddedservice_bootstrap.init(
+				'00DHo000007Bc6T',
+				'Live_Chat_Web',
+				'https://pt1748845558060.my.site.com/ESWLiveChatWeb1772764395058',
+				{
+					scrt2URL: 'https://pt1748845558060.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://pt1748845558060.my.site.com/ESWLiveChatWeb1772764395058/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
 </body>
-
 </html>
